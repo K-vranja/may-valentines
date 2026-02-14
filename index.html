@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>May Chao ❤️ Be My Valentine?</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    margin-top: 15vh;
+    font-size: 2em;
+    padding: 0 20px;
+}
+
+.slideshow {
+    width: 250px;
+    height: 250px;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background-color: #28a745;
+    color: white;
+}
+
+#noBtn {
+    background-color: #dc3545;
+    color: white;
+    position: absolute;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 1.5em;
+    display: none;
+    padding: 0 20px;
+}
+
+/* Falling hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: yellow;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>May Chao ❤️<br>Will You Be My Valentine?</h1>
+
+<div class="slideshow">
+    <img id="slide" src="photo1.jpg">
+</div>
+
+<div class="buttons">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<div class="message" id="loveMessage">
+    MAY CHAO SAID YES!!! 💖💍<br><br>
+    Now and always… it’s you and me ❤️
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="your-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const photos = ["photo1.jpg", "photo2.jpg", "photo3.jpg"];
+let index = 0;
+const slide = document.getElementById("slide");
+
+setInterval(() => {
+    index = (index + 1) % photos.length;
+    slide.src = photos[index];
+}, 3000);
+
+// Falling hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+// No button runs
+const noBtn = document.getElementById("noBtn");
+let noCount = 0;
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noCount++;
+    noBtn.style.transform = `scale(${1 - noCount * 0.1})`;
+    if (noCount > 6) noBtn.style.display = "none";
+}
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+// Yes button
+const yesBtn = document.getElementById("yesBtn");
+const loveMessage = document.getElementById("loveMessage");
+const music = document.getElementById("bgMusic");
+
+yesBtn.addEventListener("click", function() {
+    loveMessage.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    document.querySelector("h1").innerHTML = "She Said YES!!! 💖";
+
+    music.play();
+    launchFireworks();
+});
+
+// Fireworks
+function launchFireworks() {
+    for (let i = 0; i < 100; i++) {
+        const fw = document.createElement("div");
+        fw.classList.add("firework");
+        fw.style.left = "50%";
+        fw.style.top = "50%";
+        fw.style.setProperty("--x", (Math.random() - 0.5) * 400 + "px");
+        fw.style.setProperty("--y", (Math.random() - 0.5) * 400 + "px");
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1000);
+    }
+}
+</script>
+
+</body>
+</html>
+
